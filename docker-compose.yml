@@ -40,6 +40,11 @@ services:
       - "8080:80"
     depends_on:
       - postgres
-
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - api
 volumes:
   postgres_data:
