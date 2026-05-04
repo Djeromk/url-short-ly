@@ -45,4 +45,19 @@ export class UrlService {
 
     return url.originalUrl;
   }
+
+  async getStats(code: string) {
+    const url = await this.urlRepository.findOne({ where: { code } });
+    if (!url) {
+      throw new NotFoundException(`Ссылка с кодом ${code} не найдена`);
+    }
+
+    return {
+      code: url.code,
+      originalUrl: url.originalUrl,
+      clicks: url.clicks,
+      createdAt: url.createdAt,
+    };
+  }
+
 }

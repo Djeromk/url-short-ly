@@ -24,6 +24,11 @@ export class UrlController {
     };
   }
 
+  @Get('stats/:code')
+  async getStats(@Param('code') code: string) {
+    return this.urlService.getStats(code);
+  }
+
   @Get(':code')
   async redirect(@Param('code') code: string, @Res() res: Response) {
     const originalUrl = await this.urlService.findOriginalUrl(code);
