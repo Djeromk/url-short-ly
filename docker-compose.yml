@@ -13,12 +13,17 @@ services:
       - DB_NAME=urlshortener
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/urlshortener
+      - REDIS_URL=redis://redis:6379
     depends_on:
       postgres:
-        condition: service_healthy  # ждём не запуска, а готовности
+        condition: service_healthy
       redis:
         condition: service_started
-    restart: on-failure  # перезапустить если всё же упал
+    restart: on-failure
+    volumes:
+      - .:/app
+      - /app/node_modules
 
   frontend:
     build: ./frontend
@@ -29,6 +34,8 @@ services:
 
   postgres:
     image: postgres:15-alpine
+    ports:
+      - "5432:5432"
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
@@ -43,6 +50,8 @@ services:
 
   redis:
     image: redis:7-alpine
+    ports:
+      - "6379:6379"
 
 volumes:
   postgres_data:

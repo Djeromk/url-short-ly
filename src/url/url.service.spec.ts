@@ -95,7 +95,7 @@ describe('UrlService', () => {
       redisService.get.mockResolvedValue('https://example.com');
       urlRepository.increment.mockResolvedValue({ affected: 1 } as any);
 
-      const result = await service.findOriginalUrl('abc12345');
+      const result = await service.findOriginalUrl('abc12345', { ip: '127.0.0.1', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36', referrer: 'https://example.com' });
 
       expect(result).toBe('https://example.com');
       expect(redisService.get).toHaveBeenCalledWith('abc12345');
@@ -115,7 +115,7 @@ describe('UrlService', () => {
       redisService.set.mockResolvedValue(undefined);
       urlRepository.increment.mockResolvedValue({ affected: 1 } as any);
 
-      const result = await service.findOriginalUrl('abc12345');
+      const result = await service.findOriginalUrl('abc12345', { ip: '127.0.0.1', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36', referrer: 'https://example.com' });
 
       expect(result).toBe('https://example.com');
       expect(urlRepository.findOne).toHaveBeenCalledWith({
@@ -133,10 +133,10 @@ describe('UrlService', () => {
       redisService.get.mockResolvedValue(null);
       urlRepository.findOne.mockResolvedValue(null);
 
-      await expect(service.findOriginalUrl('nonexistent')).rejects.toThrow(
+      await expect(service.findOriginalUrl('nonexistent', { ip: '127.0.0.1', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36', referrer: 'https://example.com' })).rejects.toThrow(
         NotFoundException,
       );
-      await expect(service.findOriginalUrl('nonexistent')).rejects.toThrow(
+      await expect(service.findOriginalUrl('nonexistent', { ip: '127.0.0.1', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36', referrer: 'https://example.com' })).rejects.toThrow(
         'nonexistent',
       );
     });

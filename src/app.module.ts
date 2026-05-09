@@ -17,7 +17,8 @@ import { UrlModule } from './url/url.module';
       imports: [ConfigModule],
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
-        host: config.get('database.host'),
+        //host: config.get('database.host'),
+        host: process.env.DB_HOST ?? 'localhost',
         port: config.get<number>('database.port'),
         username: config.get('database.username'),
         password: config.get('database.password'),
